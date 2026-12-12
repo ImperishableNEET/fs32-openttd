@@ -5,7 +5,7 @@ Module.arguments = ['-c', '/fs32.cfg', '-g', '-G', '3201984', '-r', '640x480'];
 Module.preRun.push(() => FS.writeFile('/fs32.cfg',
   '[game_creation]\nmap_x = 6\nmap_y = 6\nnumber_towns = 2\nindustry_density = 2\n[gui]\nzoom_min = 0\n'));
 
-let fs32Enabled = false;
+let fs32Enabled = true;
 Module.fs32Viewport = (dpi, x, y) => {
   if (!fs32Enabled) return;
   const memory = Module.asm.ag.buffer;

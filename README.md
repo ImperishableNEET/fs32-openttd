@@ -13,7 +13,7 @@ python serve.py
 
 The first command downloads four digest-checked files directly from the upstream checkout and builds the local viewport patch. For an offline preparation, use `python prepare.py --from-dir /path/to/pinned/checkout`. The second command opens a browser and serves only the player files at a loopback address. Keep its window open while playing.
 
-Right-drag to pan. Use the right toolbar for road and rail construction and select **OK** to confirm construction. **FS32 scanout** or **F8** toggles the map effect. **Fullscreen** or **Alt+Enter** fills the display. Reloading starts a new map.
+Right-drag to pan. Use the right toolbar for road and rail construction and select **OK** to confirm construction. The map effect is on by default. **FS32 scanout** or **F8** toggles it. **Fullscreen** or **Alt+Enter** fills the display. Reloading starts a new map.
 
 ## Source and license
 
