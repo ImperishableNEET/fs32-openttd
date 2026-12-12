@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FS32 · OpenTTD</title>
+<style>
+body{background:#181c1a;color:#e5e7dd;font:16px system-ui;margin:24px auto;width:min(96vw,960px)}h1{font-size:1.5rem}iframe{display:block;width:640px;height:480px;border:0;background:black;transform-origin:top left}#screen{overflow:hidden}p{line-height:1.45}header{display:flex;align-items:center;justify-content:space-between;gap:1rem}button{font:inherit;color:inherit;background:#282f2a;border:1px solid #829083;padding:.4rem .65rem;border-radius:.25rem}
+</style>
+<style>
+#screen:fullscreen{background:#000;display:grid;place-items:center}
+#screen:fullscreen iframe{width:100%;height:100%;transform:none!important}
+.controls{display:flex;gap:.5rem}
+</style>
+<header><h1>OpenTTD · Field Station 32</h1><div class="controls"><button id="display" type="button" aria-pressed="false" disabled>FS32 scanout</button><button id="fullscreen" type="button">Fullscreen</button></div></header>
+<div id="screen"><iframe title="OpenTTD game" src="openttd.html"></iframe></div>
+<p>Right-drag to pan. <kbd>F8</kbd> toggles the pixelated map. <kbd>Alt</kbd>+<kbd>Enter</kbd> toggles fullscreen.</p>
+<script>
+const frame = document.querySelector('iframe');
+const screenBox = document.querySelector('#screen');
+const display = document.querySelector('#display');
+const fullscreen = document.querySelector('#fullscreen');
+function fit() {
+  const scale = screenBox.clientWidth / 640;
+  frame.style.transform = 'scale(' + scale + ')';
+  screenBox.style.height = 480 * scale + 'px';
+}
+function toggleDisplay() {
+  const game = frame.contentWindow;
+  game.setScanout(!game.isScanoutEnabled());
+}
+frame.addEventListener('load', () => {
+  const game = frame.contentWindow;
+  if (!game.setScanout) return;
+  function syncDisplay() {
+    display.setAttribute('aria-pressed', String(game.isScanoutEnabled()));
+  }
+  game.addEventListener('displaychange', syncDisplay);
+  syncDisplay();
+  display.disabled = false;
+});
+display.addEventListener('click', toggleDisplay);
+function toggleFullscreen() {
+  if (document.fullscreenElement === screenBox) return document.exitFullscreen();
+  return screenBox.requestFullscreen();
+}
+fullscreen.addEventListener('click', toggleFullscreen);
+function fullscreenShortcut(event) {
+  if (event.code === 'Enter' && event.altKey && !event.repeat) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    toggleFullscreen();
+  }
+}
+window.addEventListener('keydown', fullscreenShortcut, true);
+frame.addEventListener('load', () => frame.contentWindow.addEventListener('keydown', fullscreenShortcut, true));
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement === screenBox) frame.focus();
+  else fit();
+});
+window.addEventListener('keydown', event => {
+  if (event.code === 'F8' && !event.repeat && !display.disabled) {
+    event.preventDefault();
+    toggleDisplay();
+  }
+});
+window.addEventListener('resize', fit);
+fit();
+</script></html>
